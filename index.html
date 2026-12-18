@@ -141,27 +141,82 @@
                     </svg>
                     <span class="hidden sm:inline">Каталог</span>
                 </button>
-                <button id="navAdminBtn" onclick="navigate('admin')" class="px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
+                <button id="navAdminBtn" onclick="navigate('admin')" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    <span>Адмін-панель</span>
+                    <span class="hidden sm:inline">Адмін-панель</span>
                 </button>
+                <div id="authHeaderSlot" class="flex items-center gap-2 ml-1">
+                    <button id="openAuthBtn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-accent hover:bg-accentHover text-white transition shadow-lg shadow-accent/20">
+                        Увійти
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
+
+    <!-- ======================== МОДАЛЬНЕ ВІКНО АВТОРИЗАЦІЇ ======================== -->
+    <div id="authModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-bgCard border border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition" title="Закрити">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-xl font-bold text-white mb-1">Вхід у систему</h3>
+            <p class="text-xs text-gray-400 mb-5">Увійдіть, щоб отримати права першого адміністратора або керувати розділами.</p>
+
+            <button onclick="loginWithGoogle()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-gray-100 text-gray-900 font-semibold text-sm flex items-center justify-center gap-2.5 transition mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Увійти через Google
+            </button>
+
+            <div class="flex items-center gap-3 my-4">
+                <div class="h-px flex-1 bg-white/10"></div>
+                <span class="text-[11px] uppercase tracking-wider text-gray-500">або Email</span>
+                <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+
+            <form id="emailAuthForm" class="space-y-3">
+                <input type="email" id="authEmail" required placeholder="Email" class="w-full px-4 py-2.5 rounded-xl bg-bgMain border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-accent">
+                <input type="password" id="authPassword" required placeholder="Пароль (мін. 6 символів)" minlength="6" class="w-full px-4 py-2.5 rounded-xl bg-bgMain border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-accent">
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" onclick="window._authMode='login'" class="flex-1 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition">
+                        Увійти
+                    </button>
+                    <button type="submit" onclick="window._authMode='register'" class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-semibold text-sm transition">
+                        Реєстрація
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ======================== ГОЛОВНИЙ КОНТЕНТ ======================== -->
     <main class="flex-1 w-full">
 
         <!-- 1. СЕКЦІЯ КАТАЛОГУ -->
         <section id="view-catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
+            <!-- Банер статусу доступу -->
+            <div id="accessBanner" class="mb-6 rounded-2xl border border-white/10 bg-bgCard px-4 py-3 text-xs sm:text-sm text-gray-300 flex flex-wrap items-center justify-between gap-3">
+                <span id="accessBannerText">Завантаження статусу бібліотеки...</span>
+                <button id="bannerActionBtn" onclick="openAuthModal()" class="hidden px-3 py-1.5 rounded-lg bg-accent/20 text-accent hover:bg-accent/30 font-semibold text-xs transition">
+                    Увійти
+                </button>
+            </div>
+
             <!-- Заголовок каталогу -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Каталог розділів</h1>
-                    <p class="text-gray-400 text-sm mt-1">Усі файли зберігаються в IndexedDB без перетискання та втрати пікселів.</p>
+                    <p class="text-gray-400 text-sm mt-1">Усі файли зберігаються в Firebase Storage у 100% оригінальній якості та доступні всім читачам.</p>
                 </div>
                 <div id="catalogStats" class="flex items-center gap-3 text-xs text-gray-400 bg-bgCard border border-white/5 px-4 py-2.5 rounded-xl">
                     <span>Розділів: <strong id="statCount" class="text-white">0</strong></span>
@@ -183,21 +238,15 @@
                     </svg>
                 </div>
                 <h2 class="text-xl font-bold text-white mb-2">Розділів поки що немає</h2>
-                <p class="text-gray-400 text-sm max-w-md mb-6 leading-relaxed">
-                    Перейдіть в <strong>Адмін-панель</strong>, щоб завантажити довгий JPG-файл (наприклад, <span class="text-gray-200">«Резеро чаптер1.jpg»</span>) в оригінальній якості, або створіть демо-розділ для перевірки вертикального рідера.
+                <p id="emptyStateText" class="text-gray-400 text-sm max-w-md mb-6 leading-relaxed">
+                    Перший авторизований користувач, який додасть розділ, автоматично стане єдиним адміністратором сайту!
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="navigate('admin')" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition shadow-lg shadow-accent/25 flex items-center gap-2">
+                    <button id="emptyStateAdminBtn" onclick="handleEmptyStateAction()" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition shadow-lg shadow-accent/25 flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                         </svg>
-                        Перейти в Адмін-панель
-                    </button>
-                    <button id="createDemoBtn" onclick="createDemoChapter()" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-semibold text-sm transition flex items-center gap-2">
-                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                        </svg>
-                        Створити демо-розділ
+                        <span>Увійти та додати перший розділ</span>
                     </button>
                 </div>
             </div>
@@ -209,10 +258,10 @@
                 <div>
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent/15 text-accent text-xs font-semibold mb-2">
                         <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                        Режим адміна
+                        <span id="adminBadgeText">Режим адміна</span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Керування розділами</h1>
-                    <p class="text-gray-400 text-sm mt-1">Файли зберігаються як сирий <code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">Blob</code> напряму в браузері (без Canvas-компресії).</p>
+                    <p class="text-gray-400 text-sm mt-1">Файли завантажуються напряму у Firebase Storage без стиснення (100% оригінал).</p>
                 </div>
             </div>
 
@@ -273,11 +322,11 @@
                     <!-- Індикатор завантаження -->
                     <div id="uploadProgressWrap" class="hidden space-y-2">
                         <div class="flex justify-between text-xs text-gray-400">
-                            <span id="uploadStatusText">Збереження оригіналу в IndexedDB...</span>
-                            <span>100% якість</span>
+                            <span id="uploadStatusText">Завантаження оригіналу у Firebase Storage...</span>
+                            <span id="uploadPercentText" class="text-accent font-semibold">0%</span>
                         </div>
-                        <div class="w-full h-2 bg-bgMain rounded-full overflow-hidden">
-                            <div class="h-full bg-accent animate-pulse w-full rounded-full"></div>
+                        <div class="w-full h-2.5 bg-bgMain rounded-full overflow-hidden">
+                            <div id="uploadProgressBar" class="h-full bg-accent transition-all duration-150 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
@@ -289,7 +338,7 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
                             </svg>
-                            Зберегти в бібліотеку
+                            Опублікувати для всіх
                         </button>
                     </div>
                 </form>
@@ -298,10 +347,8 @@
             <!-- Список існуючих розділів -->
             <div class="bg-bgCard border border-white/10 rounded-2xl overflow-hidden shadow-xl">
                 <div class="px-5 sm:px-6 py-4 border-b border-white/5 flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">Завантажені розділи</h2>
-                    <button onclick="createDemoChapter()" class="text-xs font-medium text-accent hover:text-indigo-400 transition">
-                        + Додати демо-розділ
-                    </button>
+                    <h2 class="text-base font-bold text-white">Опубліковані розділи</h2>
+                    <span class="text-xs text-gray-400" id="adminOwnerHint">Синхронізація у реальному часі</span>
                 </div>
                 <div id="adminChaptersList" class="divide-y divide-white/5">
                     <!-- Заповнюється через JS -->
@@ -409,91 +456,76 @@
         </section>
     </main>
 
-    <!-- ======================== ЛОГІКА (INDEXEDDB + UI) ======================== -->
-    <script>
-        /**
-         * Конфігурація IndexedDB для збереження великих файлів (Blob) без стиснення.
-         */
-        const DB_NAME = 'WebtoonHD_DB';
-        const DB_VERSION = 1;
-        const STORE_NAME = 'chapters';
+    <!-- ======================== ЛОГІКА (FIREBASE AUTH + FIRESTORE + STORAGE) ======================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            signInWithCustomToken
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getStorage,
+            ref as storageRef,
+            uploadBytesResumable,
+            getDownloadURL,
+            deleteObject
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-        let db = null;
-        let chaptersCache = []; // Список метаданих без важких blob-ів для швидкого рендеру каталогу
-        let activeObjectUrl = null; // Поточний URL.createObjectURL для очищення пам'яті
+        // Підключення конфігурації Firebase (автоматична з середовища або замініть на власну)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'webtoon-hd-default';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "YOUR_API_KEY",
+                authDomain: "YOUR_PROJECT.firebaseapp.com",
+                projectId: "YOUR_PROJECT_ID",
+                storageBucket: "YOUR_PROJECT.appspot.com",
+                messagingSenderId: "YOUR_SENDER_ID",
+                appId: "YOUR_APP_ID"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // Шляхи в Firestore
+        const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
+        const chaptersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'chapters');
+
+        // Стан додатку
+        let currentUser = null;
+        let adminUid = null;
+        let adminEmail = null;
+        let chaptersCache = [];
         let currentChapterId = null;
         let selectedFile = null;
         let selectedFileDimensions = { width: 0, height: 0 };
+        window._authMode = 'login';
 
-        // ==================== РОБОТА З INDEXEDDB ====================
-        function openDatabase() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-                request.onupgradeneeded = (event) => {
-                    const database = event.target.result;
-                    if (!database.objectStoreNames.contains(STORE_NAME)) {
-                        const store = database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-                        store.createIndex('number', 'number', { unique: false });
-                    }
-                };
-
-                request.onsuccess = (event) => {
-                    db = event.target.result;
-                    resolve(db);
-                };
-
-                request.onerror = (event) => {
-                    console.error('Помилка відкриття IndexedDB:', event.target.error);
-                    reject(event.target.error);
-                };
-            });
+        function isCurrentUserAdmin() {
+            return Boolean(currentUser && adminUid && currentUser.uid === adminUid);
         }
 
-        function dbGetAllChapters() {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, 'readonly');
-                const store = tx.objectStore(STORE_NAME);
-                const request = store.getAll();
-
-                request.onsuccess = () => {
-                    // Сортуємо за номером розділу
-                    const list = request.result || [];
-                    list.sort((a, b) => Number(a.number) - Number(b.number));
-                    resolve(list);
-                };
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        function dbGetChapter(id) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, 'readonly');
-                const store = tx.objectStore(STORE_NAME);
-                const request = store.get(Number(id));
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        function dbAddChapter(chapterObj) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, 'readwrite');
-                const store = tx.objectStore(STORE_NAME);
-                const request = store.add(chapterObj);
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        function dbDeleteChapter(id) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, 'readwrite');
-                const store = tx.objectStore(STORE_NAME);
-                const request = store.delete(Number(id));
-                request.onsuccess = () => resolve();
-                request.onerror = () => reject(request.error);
-            });
+        function canOpenAdminPanel() {
+            // Доступ має або чинний адмін, або будь-який авторизований користувач, якщо адміна ще не призначено
+            return Boolean(currentUser && (!adminUid || currentUser.uid === adminUid));
         }
 
         // ==================== ДОПОМІЖНІ ФУНКЦІЇ ====================
@@ -506,6 +538,7 @@
         }
 
         function formatDate(timestamp) {
+            if (!timestamp) return '';
             return new Intl.DateTimeFormat('uk-UA', {
                 day: '2-digit',
                 month: 'short',
@@ -513,7 +546,12 @@
             }).format(new Date(timestamp));
         }
 
-        // Безпечне зчитування оригінальних розмірів зображення без перемальовування
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
         function readImageDimensions(file) {
             return new Promise((resolve, reject) => {
                 const tempUrl = URL.createObjectURL(file);
@@ -534,10 +572,10 @@
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            const colors = type === 'success' 
-                ? 'bg-emerald-500/95 text-white border-emerald-400/30' 
-                : type === 'error' 
-                    ? 'bg-red-500/95 text-white border-red-400/30' 
+            const colors = type === 'success'
+                ? 'bg-emerald-500/95 text-white border-emerald-400/30'
+                : type === 'error'
+                    ? 'bg-red-500/95 text-white border-red-400/30'
                     : 'bg-bgCard text-white border-white/15';
 
             toast.className = `${colors} border backdrop-blur-md px-4 py-3 rounded-2xl shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
@@ -552,7 +590,6 @@
             }, 3200);
         }
 
-        // Власне модальне вікно підтвердження замість confirm()
         function showConfirm(title, message) {
             return new Promise((resolve) => {
                 const modal = document.getElementById('confirmModal');
@@ -578,8 +615,139 @@
             });
         }
 
+        // ==================== АВТОРИЗАЦІЯ ====================
+        window.openAuthModal = () => {
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAuthModal = () => {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.loginWithGoogle = async () => {
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                closeAuthModal();
+                showToast('Успішний вхід через Google!');
+            } catch (err) {
+                console.error(err);
+                showToast('Не вдалося увійти через Google: ' + (err.message || ''), 'error');
+            }
+        };
+
+        document.getElementById('emailAuthForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            try {
+                if (window._authMode === 'register') {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    showToast('Акаунт створено та виконано вхід!');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast('Вхід виконано успішно!');
+                }
+                closeAuthModal();
+                e.target.reset();
+            } catch (err) {
+                console.error(err);
+                showToast('Помилка авторизації: ' + (err.message || ''), 'error');
+            }
+        });
+
+        window.logoutUser = async () => {
+            try {
+                await signOut(auth);
+                navigate('catalog');
+                showToast('Ви вийшли з акаунту', 'info');
+            } catch (err) {
+                showToast('Помилка виходу', 'error');
+            }
+        };
+
+        function updateAccessUI() {
+            const navAdminBtn = document.getElementById('navAdminBtn');
+            const authHeaderSlot = document.getElementById('authHeaderSlot');
+            const bannerText = document.getElementById('accessBannerText');
+            const bannerBtn = document.getElementById('bannerActionBtn');
+            const emptyStateText = document.getElementById('emptyStateText');
+            const emptyStateBtn = document.getElementById('emptyStateAdminBtn');
+            const adminBadgeText = document.getElementById('adminBadgeText');
+
+            // Кнопка профілю / входу в шапці
+            if (currentUser) {
+                const label = escapeHtml(currentUser.email || currentUser.displayName || 'Користувач');
+                authHeaderSlot.innerHTML = `
+                    <span class="hidden md:inline text-xs text-gray-300 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 max-w-[160px] truncate" title="${label}">${label}</span>
+                    <button onclick="logoutUser()" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition">
+                        Вийти
+                    </button>
+                `;
+            } else {
+                authHeaderSlot.innerHTML = `
+                    <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-accent hover:bg-accentHover text-white transition shadow-lg shadow-accent/20">
+                        Увійти
+                    </button>
+                `;
+            }
+
+            // Показ або приховування адмін-панелі та текст банера
+            if (!adminUid) {
+                if (currentUser) {
+                    navAdminBtn.classList.remove('hidden');
+                    bannerText.innerHTML = 'Адміністратора ще не призначено. Ви можете <strong>додати перший розділ</strong> і автоматично стати єдиним адміністратором сайту.';
+                    bannerBtn.classList.add('hidden');
+                    adminBadgeText.textContent = 'Перший адмін (очікує завантаження)';
+                    emptyStateBtn.querySelector('span').textContent = 'Додати перший розділ';
+                } else {
+                    navAdminBtn.classList.add('hidden');
+                    bannerText.innerHTML = 'Адміністратора ще не призначено. Увійдіть, щоб <strong>додати перший розділ</strong> і стати адміністратором.';
+                    bannerBtn.classList.remove('hidden');
+                    bannerBtn.textContent = 'Увійти';
+                    bannerBtn.onclick = openAuthModal;
+                    emptyStateBtn.querySelector('span').textContent = 'Увійти та додати перший розділ';
+                }
+                emptyStateText.textContent = 'Перший авторизований користувач, який додасть розділ, автоматично стане єдиним адміністратором сайту!';
+            } else if (isCurrentUserAdmin()) {
+                navAdminBtn.classList.remove('hidden');
+                bannerText.innerHTML = `Ви увійшли як <strong class="text-emerald-400">адміністратор сайту</strong> (${escapeHtml(adminEmail || currentUser.email || '')}). Ви можете додавати та видаляти розділи.`;
+                bannerBtn.classList.add('hidden');
+                adminBadgeText.textContent = 'Адміністратор сайту';
+            } else {
+                navAdminBtn.classList.add('hidden');
+                bannerText.textContent = 'Тільки адміністратор сайту може додавати або видаляти розділи.';
+                bannerBtn.classList.add('hidden');
+                emptyStateText.textContent = 'Тільки адміністратор сайту може додавати або видаляти розділи.';
+                emptyStateBtn.classList.add('hidden');
+                // Якщо користувач був на вкладці admin — переводимо в каталог
+                if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                    navigate('catalog');
+                }
+            }
+
+            renderCatalog();
+            renderAdminList();
+        }
+
+        window.handleEmptyStateAction = () => {
+            if (!currentUser) {
+                openAuthModal();
+            } else if (canOpenAdminPanel()) {
+                navigate('admin');
+            }
+        };
+
         // ==================== НАВІГАЦІЯ ====================
-        function navigate(view) {
+        window.navigate = (view) => {
+            if (view === 'admin' && !canOpenAdminPanel()) {
+                showToast('Тільки адміністратор сайту може додавати або видаляти розділи', 'error');
+                return;
+            }
             const views = ['catalog', 'admin', 'reader'];
             views.forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
@@ -592,32 +760,22 @@
                 mainHeader.classList.add('hidden');
             } else {
                 mainHeader.classList.remove('hidden');
-                // Оновлюємо активний стан кнопок у шапці
                 const catBtn = document.getElementById('navCatalogBtn');
                 const admBtn = document.getElementById('navAdminBtn');
                 if (view === 'catalog') {
                     catBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 bg-accent/15 text-accent';
-                    admBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-gray-400 hover:text-white hover:bg-white/5';
+                    admBtn.classList.remove('bg-accent/15', 'text-accent');
+                    admBtn.classList.add('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
                 } else {
-                    admBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 bg-accent/15 text-accent';
+                    admBtn.classList.remove('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
+                    admBtn.classList.add('bg-accent/15', 'text-accent');
                     catBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-gray-400 hover:text-white hover:bg-white/5';
                 }
                 window.scrollTo({ top: 0, behavior: 'instant' });
             }
-        }
+        };
 
         // ==================== РЕНДЕР КАТАЛОГУ ТА АДМІНКИ ====================
-        async function refreshData() {
-            try {
-                chaptersCache = await dbGetAllChapters();
-                renderCatalog();
-                renderAdminList();
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка читання бази даних IndexedDB', 'error');
-            }
-        }
-
         function renderCatalog() {
             const grid = document.getElementById('chaptersGrid');
             const emptyState = document.getElementById('emptyState');
@@ -639,31 +797,31 @@
             emptyState.classList.remove('flex');
 
             grid.innerHTML = chaptersCache.map(ch => `
-                <article onclick="openChapter(${ch.id})" class="group bg-bgCard hover:bg-bgCardHover border border-white/5 hover:border-accent/40 rounded-2xl p-5 cursor-pointer transition-all duration-200 hover:-translate-y-1 shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between gap-3 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent text-xs font-bold tracking-wide">
+                <article class="group bg-bgCard hover:bg-bgCardHover border border-white/5 hover:border-accent/40 rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 shadow-lg flex flex-col justify-between">
+                    <div onclick="openChapter('${ch.id}')" class="cursor-pointer">
+                        <div class="h-44 w-full bg-bgMain overflow-hidden relative border-b border-white/5">
+                            <img src="${escapeHtml(ch.imageUrl)}" alt="${escapeHtml(ch.title)}" loading="lazy"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-bgMain/85 backdrop-blur-md text-accent text-xs font-bold tracking-wide border border-white/10">
                                 Розділ ${ch.number}
                             </span>
-                            <span class="text-[11px] text-gray-500 font-medium">${formatDate(ch.createdAt)}</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white group-hover:text-accent transition line-clamp-2 mb-3">
-                            ${escapeHtml(ch.title)}
-                        </h3>
+                        <div class="p-5 pb-3">
+                            <div class="text-[11px] text-gray-500 font-medium mb-1.5">${formatDate(ch.createdAt)}</div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-accent transition line-clamp-2">
+                                ${escapeHtml(ch.title)}
+                            </h3>
+                        </div>
                     </div>
 
-                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
-                        <div class="flex items-center gap-2">
-                            <span class="bg-white/5 px-2 py-1 rounded-md text-gray-300 font-medium">
-                                ${ch.width} × ${ch.height}
-                            </span>
+                    <div class="px-5 pb-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-gray-300 font-medium">${ch.width} × ${ch.height} px</span>
                             <span>${formatBytes(ch.size)}</span>
                         </div>
-                        <span class="w-8 h-8 rounded-xl bg-white/5 group-hover:bg-accent text-gray-400 group-hover:text-white flex items-center justify-center transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
+                        <button onclick="openChapter('${ch.id}')" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold transition shadow-md shadow-accent/20">
+                            Читати
+                        </button>
                     </div>
                 </article>
             `).join('');
@@ -671,6 +829,8 @@
 
         function renderAdminList() {
             const listEl = document.getElementById('adminChaptersList');
+            if (!listEl) return;
+
             if (chaptersCache.length === 0) {
                 listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-500">Список порожній. Додайте свій перший розділ вище.</div>`;
                 return;
@@ -694,100 +854,77 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                        <button onclick="openChapter(${ch.id})" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-medium transition">
+                        <button onclick="openChapter('${ch.id}')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-medium transition">
                             Читати
                         </button>
-                        <button onclick="handleDeleteChapter(${ch.id}, '${escapeHtml(ch.title).replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 transition" title="Видалити розділ">
+                        ${isCurrentUserAdmin() ? `
+                        <button onclick="handleDeleteChapter('${ch.id}')" class="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 transition" title="Видалити розділ">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                             </svg>
-                        </button>
+                        </button>` : ''}
                     </div>
                 </div>
             `).join('');
         }
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
         // ==================== ВЕРТИКАЛЬНИЙ РІДЕР ====================
-        async function openChapter(id) {
-            try {
-                const chapter = await dbGetChapter(id);
-                if (!chapter || !chapter.blob) {
-                    showToast('Не вдалося знайти файл розділу', 'error');
-                    return;
-                }
-
-                // Очищуємо попередній ObjectURL з пам'яті
-                if (activeObjectUrl) {
-                    URL.revokeObjectURL(activeObjectUrl);
-                }
-
-                currentChapterId = chapter.id;
-                activeObjectUrl = URL.createObjectURL(chapter.blob);
-
-                const imgEl = document.getElementById('readerImage');
-                imgEl.src = activeObjectUrl;
-
-                const metaText = `Оригінальна якість · ${chapter.width} × ${chapter.height} px · ${formatBytes(chapter.size)}`;
-                document.getElementById('readerTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
-                document.getElementById('readerMeta').textContent = metaText;
-                document.getElementById('endChapterTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
-                document.getElementById('endChapterMeta').textContent = metaText;
-
-                // Налаштування кнопок попереднього / наступного розділу
-                const idx = chaptersCache.findIndex(c => c.id === chapter.id);
-                const prevCh = idx > 0 ? chaptersCache[idx - 1] : null;
-                const nextCh = idx < chaptersCache.length - 1 ? chaptersCache[idx + 1] : null;
-
-                const prevBtn = document.getElementById('prevChapterBtn');
-                const nextBtn = document.getElementById('nextChapterBtn');
-                const endNextBtn = document.getElementById('endNextBtn');
-
-                prevBtn.disabled = !prevCh;
-                prevBtn.onclick = prevCh ? () => openChapter(prevCh.id) : null;
-
-                nextBtn.disabled = !nextCh;
-                nextBtn.onclick = nextCh ? () => openChapter(nextCh.id) : null;
-
-                if (nextCh) {
-                    endNextBtn.classList.remove('hidden');
-                    endNextBtn.textContent = `Розділ ${nextCh.number} →`;
-                    endNextBtn.onclick = () => openChapter(nextCh.id);
-                } else {
-                    endNextBtn.classList.add('hidden');
-                }
-
-                navigate('reader');
-                window.scrollTo({ top: 0, behavior: 'instant' });
-                updateScrollProgress();
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка відкриття розділу', 'error');
+        window.openChapter = (id) => {
+            const chapter = chaptersCache.find(c => c.id === id);
+            if (!chapter || !chapter.imageUrl) {
+                showToast('Не вдалося знайти файл розділу', 'error');
+                return;
             }
-        }
 
-        function closeReader() {
-            if (activeObjectUrl) {
-                URL.revokeObjectURL(activeObjectUrl);
-                activeObjectUrl = null;
+            currentChapterId = chapter.id;
+            const imgEl = document.getElementById('readerImage');
+            imgEl.src = chapter.imageUrl;
+
+            const metaText = `Оригінальна якість · ${chapter.width} × ${chapter.height} px · ${formatBytes(chapter.size)}`;
+            document.getElementById('readerTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
+            document.getElementById('readerMeta').textContent = metaText;
+            document.getElementById('endChapterTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
+            document.getElementById('endChapterMeta').textContent = metaText;
+
+            const idx = chaptersCache.findIndex(c => c.id === chapter.id);
+            const prevCh = idx > 0 ? chaptersCache[idx - 1] : null;
+            const nextCh = idx < chaptersCache.length - 1 ? chaptersCache[idx + 1] : null;
+
+            const prevBtn = document.getElementById('prevChapterBtn');
+            const nextBtn = document.getElementById('nextChapterBtn');
+            const endNextBtn = document.getElementById('endNextBtn');
+
+            prevBtn.disabled = !prevCh;
+            prevBtn.onclick = prevCh ? () => openChapter(prevCh.id) : null;
+
+            nextBtn.disabled = !nextCh;
+            nextBtn.onclick = nextCh ? () => openChapter(nextCh.id) : null;
+
+            if (nextCh) {
+                endNextBtn.classList.remove('hidden');
+                endNextBtn.textContent = `Розділ ${nextCh.number} →`;
+                endNextBtn.onclick = () => openChapter(nextCh.id);
+            } else {
+                endNextBtn.classList.add('hidden');
             }
+
+            navigate('reader');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            updateScrollProgress();
+        };
+
+        window.closeReader = () => {
             document.getElementById('readerImage').src = '';
             document.getElementById('widthControlPanel').classList.add('hidden');
             currentChapterId = null;
             navigate('catalog');
-        }
+        };
 
-        // Налаштування ширини читання
-        function toggleWidthPanel() {
+        window.toggleWidthPanel = () => {
             document.getElementById('widthControlPanel').classList.toggle('hidden');
-        }
+        };
 
-        function setReaderWidth(val) {
+        window.setReaderWidth = (val) => {
             const wrapper = document.getElementById('readerImageWrapper');
             const label = document.getElementById('currentWidthLabel');
             const slider = document.getElementById('widthSlider');
@@ -801,7 +938,6 @@
                 slider.value = val;
             }
 
-            // Підсвітка активної кнопки пресету
             document.querySelectorAll('.width-preset').forEach(btn => {
                 if (btn.dataset.width === String(val)) {
                     btn.className = 'width-preset px-3 py-1.5 rounded-lg text-xs font-medium bg-accent text-white transition';
@@ -809,9 +945,8 @@
                     btn.className = 'width-preset px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 transition';
                 }
             });
-        }
+        };
 
-        // Прогрес-бар читання та кнопка "Вгору"
         function updateScrollProgress() {
             const readerView = document.getElementById('view-reader');
             if (readerView.classList.contains('hidden')) return;
@@ -833,7 +968,7 @@
 
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-        // ==================== АДМІН-ПАНЕЛЬ: ЗАВАНТАЖЕННЯ ====================
+        // ==================== АДМІН-ПАНЕЛЬ: ЗАВАНТАЖЕННЯ У FIREBASE STORAGE ====================
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
 
@@ -876,7 +1011,6 @@
                 document.getElementById('selectedFileName').textContent = file.name;
                 document.getElementById('selectedFileMeta').textContent = `${selectedFileDimensions.width} × ${selectedFileDimensions.height} px · ${formatBytes(file.size)} · Оригінал готовий`;
 
-                // Автозаповнення назви, якщо поле пусте
                 const titleInput = document.getElementById('chapterTitle');
                 if (!titleInput.value.trim()) {
                     titleInput.value = file.name.replace(/\.[^/.]+$/, '');
@@ -886,17 +1020,25 @@
             }
         }
 
-        function resetUploadForm() {
+        window.resetUploadForm = () => {
             document.getElementById('uploadForm').reset();
             selectedFile = null;
             selectedFileDimensions = { width: 0, height: 0 };
             document.getElementById('dropPrompt').classList.remove('hidden');
             document.getElementById('fileInfoBox').classList.add('hidden');
             document.getElementById('fileInfoBox').classList.remove('flex');
-        }
+        };
 
         document.getElementById('uploadForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!currentUser) {
+                openAuthModal();
+                return;
+            }
+            if (!canOpenAdminPanel()) {
+                showToast('Тільки адміністратор сайту може додавати або видаляти розділи', 'error');
+                return;
+            }
             if (!selectedFile) {
                 showToast('Будь ласка, оберіть файл зображення!', 'error');
                 return;
@@ -906,149 +1048,161 @@
             const number = parseFloat(document.getElementById('chapterNumber').value);
             const btn = document.getElementById('submitChapterBtn');
             const progressWrap = document.getElementById('uploadProgressWrap');
+            const progressBar = document.getElementById('uploadProgressBar');
+            const percentText = document.getElementById('uploadPercentText');
 
             btn.disabled = true;
             progressWrap.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            percentText.textContent = '0%';
 
             try {
-                // Зберігаємо файл як є (Blob), без перетискання!
-                await dbAddChapter({
+                // Якщо адміна ще немає — автоматично призначаємо поточного користувача єдиним адміном
+                const adminSnap = await getDoc(adminDocRef);
+                if (!adminSnap.exists() || !adminSnap.data().adminUid) {
+                    await setDoc(adminDocRef, {
+                        adminUid: currentUser.uid,
+                        email: currentUser.email || '',
+                        assignedAt: Date.now()
+                    });
+                    adminUid = currentUser.uid;
+                    adminEmail = currentUser.email || '';
+                } else if (adminSnap.data().adminUid !== currentUser.uid) {
+                    showToast('Тільки адміністратор сайту може додавати розділи', 'error');
+                    btn.disabled = false;
+                    progressWrap.classList.add('hidden');
+                    return;
+                }
+
+                // Завантаження оригінального файлу напряму у Firebase Storage (без стиснення)
+                const safeName = `${Date.now()}_${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                const filePath = `artifacts/${appId}/chapters/${safeName}`;
+                const fileRef = storageRef(storage, filePath);
+                const uploadTask = uploadBytesResumable(fileRef, selectedFile, {
+                    contentType: selectedFile.type
+                });
+
+                const imageUrl = await new Promise((resolve, reject) => {
+                    uploadTask.on(
+                        'state_changed',
+                        (snapshot) => {
+                            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                            progressBar.style.width = `${pct}%`;
+                            percentText.textContent = `${pct}%`;
+                        },
+                        (error) => reject(error),
+                        async () => {
+                            const url = await getDownloadURL(uploadTask.snapshot.ref);
+                            resolve(url);
+                        }
+                    );
+                });
+
+                // Збереження метаданих у Firestore
+                await addDoc(chaptersColRef, {
                     title,
                     number,
+                    imageUrl,
+                    storagePath: filePath,
                     fileName: selectedFile.name,
                     mimeType: selectedFile.type,
                     size: selectedFile.size,
                     width: selectedFileDimensions.width,
                     height: selectedFileDimensions.height,
-                    blob: selectedFile,
+                    uploadedBy: currentUser.uid,
                     createdAt: Date.now()
                 });
 
-                showToast(`Розділ ${number} успішно збережено в оригінальній якості!`, 'success');
+                showToast(`Розділ ${number} опубліковано для всіх користувачів!`, 'success');
                 resetUploadForm();
-                await refreshData();
             } catch (err) {
                 console.error(err);
-                showToast('Помилка збереження файлу в IndexedDB', 'error');
+                showToast('Помилка завантаження у Firebase: ' + (err.message || ''), 'error');
             } finally {
                 btn.disabled = false;
                 progressWrap.classList.add('hidden');
             }
         });
 
-        async function handleDeleteChapter(id, title) {
-            const confirmed = await showConfirm('Видалити розділ?', `Ви дійсно хочете назавжди видалити «${title}» з локальної бази IndexedDB?`);
+        window.handleDeleteChapter = async (id) => {
+            if (!isCurrentUserAdmin()) {
+                showToast('Тільки адміністратор сайту може видаляти розділи', 'error');
+                return;
+            }
+            const ch = chaptersCache.find(c => c.id === id);
+            if (!ch) return;
+
+            const confirmed = await showConfirm('Видалити розділ?', `Ви дійсно хочете назавжди видалити «${ch.title}» для всіх користувачів?`);
             if (!confirmed) return;
 
             try {
-                await dbDeleteChapter(id);
-                showToast('Розділ видалено', 'info');
-                await refreshData();
-            } catch (err) {
-                showToast('Помилка видалення розділу', 'error');
-            }
-        }
-
-        // ==================== СТВОРЕННЯ ДЕМО-РОЗДІЛУ ====================
-        async function createDemoChapter() {
-            const btn = document.getElementById('createDemoBtn');
-            if (btn) btn.disabled = true;
-
-            try {
-                // Генеруємо довгу вертикальну демо-сторінку (800 x 3600 px) у форматі PNG Blob
-                const width = 800;
-                const height = 3600;
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-
-                // Фон
-                ctx.fillStyle = '#0f0f17';
-                ctx.fillRect(0, 0, width, height);
-
-                const panels = [
-                    { title: 'Re:Zero — Початок пригоди', text: 'Це тестовий вертикальний розділ у високій чіткості.', color: '#7c5cff', bg: '#161622' },
-                    { title: 'Оригінальна якість збережена', text: 'Ваші реальні JPG-файли НЕ проходять через Canvas і НЕ перетискаються.', color: '#38bdf8', bg: '#141a29' },
-                    { title: 'Без ліміту 5 МБ', text: 'IndexedDB зберігає великі файли напряму у вигляді Blob.', color: '#10b981', bg: '#12211d' },
-                    { title: 'Зручне керування шириною', text: 'Використовуйте панель зверху, щоб змінити ширину на 600px, 800px або 100%.', color: '#f59e0b', bg: '#221b12' },
-                    { title: 'Кінець демо-розділу', text: 'Тепер ви можете видалити його в Адмін-панелі та завантажити свій файл!', color: '#ec4899', bg: '#24141d' }
-                ];
-
-                const panelHeight = 640;
-                panels.forEach((p, idx) => {
-                    const y = 60 + idx * (panelHeight + 50);
-                    // Рамка панелі
-                    ctx.fillStyle = p.bg;
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 4;
-                    ctx.fillRect(40, y, width - 80, panelHeight);
-                    ctx.strokeRect(40, y, width - 80, panelHeight);
-
-                    // Номер фрейму
-                    ctx.fillStyle = p.color;
-                    ctx.font = 'bold 28px Inter, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(`КАДР ${idx + 1} / ${panels.length}`, width / 2, y + 180);
-
-                    // Заголовок
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 38px Inter, sans-serif';
-                    ctx.fillText(p.title, width / 2, y + 290);
-
-                    // Опис (з переносом)
-                    ctx.fillStyle = '#cbd5e1';
-                    ctx.font = '24px Inter, sans-serif';
-                    const words = p.text.split(' ');
-                    let line = '';
-                    let ly = y + 365;
-                    for (let w of words) {
-                        const testLine = line + w + ' ';
-                        if (ctx.measureText(testLine).width > width - 160) {
-                            ctx.fillText(line.trim(), width / 2, ly);
-                            line = w + ' ';
-                            ly += 38;
-                        } else {
-                            line = testLine;
-                        }
+                if (ch.storagePath) {
+                    try {
+                        await deleteObject(storageRef(storage, ch.storagePath));
+                    } catch (storageErr) {
+                        console.warn('Не вдалося видалити файл зі Storage:', storageErr);
                     }
-                    ctx.fillText(line.trim(), width / 2, ly);
-                });
-
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                const nextNum = chaptersCache.length > 0 ? Math.max(...chaptersCache.map(c => c.number)) + 1 : 1;
-
-                await dbAddChapter({
-                    title: 'Демо-розділ (Приклад скролу)',
-                    number: nextNum,
-                    fileName: 'demo_webtoon.png',
-                    mimeType: 'image/png',
-                    size: blob.size,
-                    width,
-                    height,
-                    blob,
-                    createdAt: Date.now()
-                });
-
-                showToast('Демо-розділ створено! Натисніть на нього для читання.', 'success');
-                await refreshData();
+                }
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', id));
+                showToast('Розділ видалено', 'info');
             } catch (err) {
                 console.error(err);
-                showToast('Помилка створення демо-розділу', 'error');
-            } finally {
-                if (btn) btn.disabled = false;
+                showToast('Помилка видалення розділу', 'error');
             }
+        };
+
+        // ==================== ІНІЦІАЛІЗАЦІЯ ТА ПІДПИСКИ ====================
+        async function initApp() {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                try {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } catch (e) {
+                    console.warn('Custom token login skipped:', e);
+                }
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                updateAccessUI();
+            });
+
+            // Підписка на документ єдиного адміна
+            onSnapshot(
+                adminDocRef,
+                (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        adminUid = data.adminUid || null;
+                        adminEmail = data.email || null;
+                    } else {
+                        adminUid = null;
+                        adminEmail = null;
+                    }
+                    updateAccessUI();
+                },
+                (err) => {
+                    console.error('Помилка підписки на settings/admin:', err);
+                }
+            );
+
+            // Підписка на спільну колекцію розділів
+            onSnapshot(
+                chaptersColRef,
+                (snapshot) => {
+                    const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => Number(a.number) - Number(b.number));
+                    chaptersCache = list;
+                    renderCatalog();
+                    renderAdminList();
+                },
+                (err) => {
+                    console.error('Помилка підписки на chapters:', err);
+                    showToast('Не вдалося завантажити каталог із Firestore', 'error');
+                }
+            );
         }
 
-        // ==================== ІНІЦІАЛІЗАЦІЯ ====================
-        window.addEventListener('DOMContentLoaded', async () => {
-            try {
-                await openDatabase();
-                await refreshData();
-            } catch (err) {
-                showToast('Ваш браузер не підтримує IndexedDB або доступ заблоковано', 'error');
-            }
-        });
+        initApp();
     </script>
 </body>
 </html>
