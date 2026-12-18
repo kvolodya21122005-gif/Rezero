@@ -145,7 +145,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
-                    <span class="hidden sm:inline">Додати розділ</span>
+                    <span class="hidden sm:inline">Як додати розділ</span>
                 </button>
             </nav>
         </div>
@@ -156,11 +156,11 @@
 
         <!-- 1. СЕКЦІЯ КАТАЛОГУ -->
         <section id="view-catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
-            <!-- Банер про відкриту спільну бібліотеку -->
+            <!-- Банер про роботу з папкою репозиторію -->
             <div id="accessBanner" class="mb-6 rounded-2xl border border-white/10 bg-bgCard px-4 py-3 text-xs sm:text-sm text-gray-300 flex flex-wrap items-center justify-between gap-3">
-                <span id="accessBannerText">Спільна бібліотека відкрита для всіх: кожен може додавати розділи без реєстрації, і вони миттєво з'являються у всіх читачів.</span>
+                <span id="accessBannerText">Без сервера та баз даних: усі зображення завантажуються напряму з папки <code class="text-accent bg-accent/10 px-1.5 py-0.5 rounded">chapters/</code> у репозиторії в 100% оригінальній якості.</span>
                 <button onclick="navigate('admin')" class="px-3 py-1.5 rounded-lg bg-accent/20 text-accent hover:bg-accent/30 font-semibold text-xs transition">
-                    + Додати розділ
+                    Інструкція додавання
                 </button>
             </div>
 
@@ -168,12 +168,10 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Каталог розділів</h1>
-                    <p class="text-gray-400 text-sm mt-1">Усі файли зберігаються в Firebase Storage у 100% оригінальній якості та доступні всім читачам.</p>
+                    <p class="text-gray-400 text-sm mt-1">Файли беруться напряму з папки репозиторію без стиснення та втрати якості.</p>
                 </div>
                 <div id="catalogStats" class="flex items-center gap-3 text-xs text-gray-400 bg-bgCard border border-white/5 px-4 py-2.5 rounded-xl">
                     <span>Розділів: <strong id="statCount" class="text-white">0</strong></span>
-                    <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                    <span>Об'єм: <strong id="statSize" class="text-white">0 МБ</strong></span>
                 </div>
             </div>
 
@@ -208,22 +206,26 @@
         <section id="view-admin" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
             <div class="flex items-center justify-between gap-4 mb-6">
                 <div>
+        <!-- 2. СЕКЦІЯ ІНСТРУКЦІЇ ТА ГЕНЕРАТОРА КОНФІГУ -->
+        <section id="view-admin" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <div>
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent/15 text-accent text-xs font-semibold mb-2">
-                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                        <span id="adminBadgeText">Відкрите завантаження для всіх</span>
+                        <span class="w-2 h-2 rounded-full bg-accent"></span>
+                        <span>Статичний режим (GitHub Pages / Локальна папка)</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Керування розділами</h1>
-                    <p class="text-gray-400 text-sm mt-1">Файли завантажуються напряму у Firebase Storage без стиснення (100% оригінал).</p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Як додати новий розділ</h1>
+                    <p class="text-gray-400 text-sm mt-1">Покладіть файл зображення в папку <code class="text-accent bg-accent/10 px-1.5 py-0.5 rounded">chapters/</code> поруч із <code class="text-accent bg-accent/10 px-1.5 py-0.5 rounded">index.html</code> і додайте рядок у масив <code class="text-accent bg-accent/10 px-1.5 py-0.5 rounded">CHAPTERS</code>.</p>
                 </div>
             </div>
 
-            <!-- Форма додавання розділу -->
+            <!-- Генератор рядка для CHAPTERS -->
             <div class="bg-bgCard border border-white/10 rounded-2xl p-5 sm:p-7 mb-8 shadow-xl">
                 <h2 class="text-lg font-bold text-white mb-5 flex items-center gap-2">
                     <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                     </svg>
-                    Додати новий розділ
+                    Генератор запису для репозиторію
                 </h2>
 
                 <form id="uploadForm" class="space-y-5">
@@ -242,8 +244,8 @@
 
                     <!-- Drag & Drop зона -->
                     <div>
-                        <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">Зображення розділу (JPG, PNG, WebP)</label>
-                        <div id="dropZone" class="relative border-2 border-dashed border-white/15 hover:border-accent/60 bg-bgMain/60 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition group">
+                        <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">Оберіть файл, щоб зчитати його назву (опціонально)</label>
+                        <div id="dropZone" class="relative border-2 border-dashed border-white/15 hover:border-accent/60 bg-bgMain/60 rounded-2xl p-6 text-center cursor-pointer transition group">
                             <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
                             
                             <div id="dropPrompt" class="flex flex-col items-center">
@@ -253,7 +255,7 @@
                                     </svg>
                                 </div>
                                 <p class="text-sm font-medium text-gray-200">Перетягніть файл сюди або <span class="text-accent underline">оберіть на пристрої</span></p>
-                                <p class="text-xs text-gray-500 mt-1">Підтримуються дуже довгі вертикальні зображення без ліміту 5 МБ</p>
+                                <p class="text-xs text-gray-500 mt-1">Ми згенеруємо готовий рядок коду для копіювання в <code class="text-gray-300">index.html</code></p>
                             </div>
 
                             <!-- Попередня інформація про обраний файл -->
@@ -271,36 +273,32 @@
                         </div>
                     </div>
 
-                    <!-- Індикатор завантаження -->
-                    <div id="uploadProgressWrap" class="hidden space-y-2">
-                        <div class="flex justify-between text-xs text-gray-400">
-                            <span id="uploadStatusText">Завантаження оригіналу у Firebase Storage...</span>
-                            <span id="uploadPercentText" class="text-accent font-semibold">0%</span>
+                    <div id="generatedCodeWrap" class="hidden space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium text-emerald-400">Скопіюйте цей рядок у масив CHAPTERS в index.html:</span>
+                            <button type="button" onclick="copyGeneratedSnippet()" class="px-3 py-1 rounded-lg bg-accent/20 hover:bg-accent/30 text-accent text-xs font-semibold transition">
+                                Копіювати код
+                            </button>
                         </div>
-                        <div class="w-full h-2.5 bg-bgMain rounded-full overflow-hidden">
-                            <div id="uploadProgressBar" class="h-full bg-accent transition-all duration-150 rounded-full" style="width: 0%"></div>
-                        </div>
+                        <pre id="generatedCode" class="bg-bgMain border border-white/10 rounded-xl p-4 text-xs text-gray-200 overflow-x-auto font-mono"></pre>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 pt-2">
                         <button type="button" onclick="resetUploadForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition">
                             Очистити
                         </button>
-                        <button type="submit" id="submitChapterBtn" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition shadow-lg shadow-accent/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
-                            </svg>
-                            Опублікувати для всіх
+                        <button type="submit" id="submitChapterBtn" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition shadow-lg shadow-accent/25 flex items-center gap-2">
+                            Згенерувати код
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Список існуючих розділів -->
+            <!-- Список підключених розділів -->
             <div class="bg-bgCard border border-white/10 rounded-2xl overflow-hidden shadow-xl">
                 <div class="px-5 sm:px-6 py-4 border-b border-white/5 flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">Опубліковані розділи</h2>
-                    <span class="text-xs text-gray-400" id="adminOwnerHint">Синхронізація у реальному часі</span>
+                    <h2 class="text-base font-bold text-white">Підключені розділи з репозиторію</h2>
+                    <span class="text-xs text-gray-400">Папка: chapters/</span>
                 </div>
                 <div id="adminChaptersList" class="divide-y divide-white/5">
                     <!-- Заповнюється через JS -->
@@ -377,8 +375,9 @@
 
             <!-- Контейнер зображення (без стиснення) -->
             <div class="flex-1 w-full flex flex-col items-center py-4 sm:py-6 px-0 sm:px-4">
-                <div id="readerImageWrapper" class="w-full mx-auto transition-all duration-200 flex justify-center" style="max-width: 800px;">
+                <div id="readerImageWrapper" class="w-full mx-auto transition-all duration-200 flex flex-col items-center" style="max-width: 800px;">
                     <img id="readerImage" src="" alt="Сторінка вебтуну" class="w-full h-auto block crisp-image select-none rounded-none sm:rounded-lg shadow-2xl shadow-black/80">
+                    <div id="readerChunksContainer" class="hidden w-full flex flex-col rounded-none sm:rounded-lg overflow-hidden shadow-2xl shadow-black/80"></div>
                 </div>
 
                 <!-- Блок в кінці розділу -->
@@ -408,96 +407,39 @@
         </section>
     </main>
 
-    <!-- ======================== ЛОГІКА (FIREBASE FIRESTORE + STORAGE) ======================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import {
-            getFirestore,
-            collection,
-            doc,
-            addDoc,
-            deleteDoc,
-            onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import {
-            getAuth,
-            signInAnonymously,
-            signInWithCustomToken
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getStorage,
-            ref as storageRef,
-            uploadBytesResumable,
-            getDownloadURL,
-            deleteObject
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
-
-        // Підключення конфігурації Firebase (автоматична з середовища або замініть на власну)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'webtoon-hd-default';
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                apiKey: "YOUR_API_KEY",
-                authDomain: "YOUR_PROJECT.firebaseapp.com",
-                projectId: "YOUR_PROJECT_ID",
-                storageBucket: "YOUR_PROJECT.appspot.com",
-                messagingSenderId: "YOUR_SENDER_ID",
-                appId: "YOUR_APP_ID"
-            };
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const storage = getStorage(app);
-
-        // Шлях спільної колекції розділів у Firestore
-        const chaptersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'chapters');
+    <!-- ======================== ЛОГІКА (ЛОКАЛЬНА ПАПКА РЕПОЗИТОРІЮ) ======================== -->
+    <script>
+        // =========================================================================
+        // СПИСОК РОЗДІЛІВ — просто додавайте сюди нові файли з папки chapters/
+        // =========================================================================
+        const CHAPTERS = [
+            {
+                id: 'rezero-1',
+                number: 1,
+                title: 'Re:Zero — Розділ 1',
+                file: 'chapters/Резеро чаптер1.jpg',
+                date: '2026-12-18'
+            }
+            // Приклад додавання нового розділу:
+            // ,{
+            //     id: 'rezero-2',
+            //     number: 2,
+            //     title: 'Re:Zero — Розділ 2',
+            //     file: 'chapters/rezero_ch2.jpg',
+            //     date: '2026-12-19'
+            // }
+        ];
 
         // Стан додатку
-        let chaptersCache = [];
+        let chaptersCache = [...CHAPTERS].sort((a, b) => Number(a.number) - Number(b.number));
         let currentChapterId = null;
         let selectedFile = null;
-        let selectedFileDimensions = { width: 0, height: 0 };
 
         // ==================== ДОПОМІЖНІ ФУНКЦІЇ ====================
-        function formatBytes(bytes) {
-            if (!bytes || bytes === 0) return '0 Б';
-            const k = 1024;
-            const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
-
-        function formatDate(timestamp) {
-            if (!timestamp) return '';
-            return new Intl.DateTimeFormat('uk-UA', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-            }).format(new Date(timestamp));
-        }
-
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text || '';
             return div.innerHTML;
-        }
-
-        function readImageDimensions(file) {
-            return new Promise((resolve, reject) => {
-                const tempUrl = URL.createObjectURL(file);
-                const img = new Image();
-                img.onload = () => {
-                    const dims = { width: img.naturalWidth, height: img.naturalHeight };
-                    URL.revokeObjectURL(tempUrl);
-                    resolve(dims);
-                };
-                img.onerror = () => {
-                    URL.revokeObjectURL(tempUrl);
-                    reject(new Error('Не вдалося прочитати розміри зображення'));
-                };
-                img.src = tempUrl;
-            });
         }
 
         function showToast(message, type = 'success') {
@@ -518,38 +460,12 @@
                 toast.style.transform = 'translateY(8px)';
                 toast.style.transition = 'all 0.25s ease';
                 setTimeout(() => toast.remove(), 250);
-            }, 3200);
-        }
-
-        function showConfirm(title, message) {
-            return new Promise((resolve) => {
-                const modal = document.getElementById('confirmModal');
-                document.getElementById('confirmTitle').textContent = title;
-                document.getElementById('confirmMessage').textContent = message;
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-
-                const okBtn = document.getElementById('confirmOkBtn');
-                const cancelBtn = document.getElementById('confirmCancelBtn');
-
-                const cleanup = (result) => {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                    okBtn.onclick = null;
-                    cancelBtn.onclick = null;
-                    resolve(result);
-                };
-
-                okBtn.onclick = () => cleanup(true);
-                cancelBtn.onclick = () => cleanup(false);
-            });
+            }, 3000);
         }
 
         // ==================== НАВІГАЦІЯ ====================
         window.navigate = (view) => {
-            const views = ['catalog', 'admin', 'reader'];
-            views.forEach(v => {
+            ['catalog', 'admin', 'reader'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
             });
 
@@ -575,16 +491,11 @@
             }
         };
 
-        // ==================== РЕНДЕР КАТАЛОГУ ТА АДМІНКИ ====================
+        // ==================== РЕНДЕР КАТАЛОГУ ТА СПИСКУ ====================
         function renderCatalog() {
             const grid = document.getElementById('chaptersGrid');
             const emptyState = document.getElementById('emptyState');
-            const statCount = document.getElementById('statCount');
-            const statSize = document.getElementById('statSize');
-
-            statCount.textContent = chaptersCache.length;
-            const totalBytes = chaptersCache.reduce((sum, ch) => sum + (ch.size || 0), 0);
-            statSize.textContent = formatBytes(totalBytes);
+            document.getElementById('statCount').textContent = chaptersCache.length;
 
             if (chaptersCache.length === 0) {
                 grid.innerHTML = '';
@@ -600,14 +511,15 @@
                 <article class="group bg-bgCard hover:bg-bgCardHover border border-white/5 hover:border-accent/40 rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 shadow-lg flex flex-col justify-between">
                     <div onclick="openChapter('${ch.id}')" class="cursor-pointer">
                         <div class="h-44 w-full bg-bgMain overflow-hidden relative border-b border-white/5">
-                            <img src="${escapeHtml(ch.imageUrl)}" alt="${escapeHtml(ch.title)}" loading="lazy"
-                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <img src="${escapeHtml(ch.file)}" alt="${escapeHtml(ch.title)}" loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a22/7c5cff?text=Chapter+${ch.number}';"
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-bgMain/85 backdrop-blur-md text-accent text-xs font-bold tracking-wide border border-white/10">
                                 Розділ ${ch.number}
                             </span>
                         </div>
                         <div class="p-5 pb-3">
-                            <div class="text-[11px] text-gray-500 font-medium mb-1.5">${formatDate(ch.createdAt)}</div>
+                            <div class="text-[11px] text-gray-500 font-medium mb-1.5">${escapeHtml(ch.date || '')}</div>
                             <h3 class="text-lg font-bold text-white group-hover:text-accent transition line-clamp-2">
                                 ${escapeHtml(ch.title)}
                             </h3>
@@ -615,11 +527,8 @@
                     </div>
 
                     <div class="px-5 pb-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
-                        <div class="flex flex-col gap-0.5">
-                            <span class="text-gray-300 font-medium">${ch.width} × ${ch.height} px</span>
-                            <span>${formatBytes(ch.size)}</span>
-                        </div>
-                        <button onclick="openChapter('${ch.id}')" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold transition shadow-md shadow-accent/20">
+                        <span class="truncate max-w-[160px]" title="${escapeHtml(ch.file)}">${escapeHtml(ch.file)}</span>
+                        <button onclick="openChapter('${ch.id}')" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold transition shadow-md shadow-accent/20 shrink-0">
                             Читати
                         </button>
                     </div>
@@ -632,7 +541,7 @@
             if (!listEl) return;
 
             if (chaptersCache.length === 0) {
-                listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-500">Список порожній. Додайте свій перший розділ вище.</div>`;
+                listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-500">Список порожній. Додайте записи у масив CHAPTERS в index.html.</div>`;
                 return;
             }
 
@@ -644,23 +553,12 @@
                         </div>
                         <div class="min-w-0">
                             <div class="font-semibold text-white text-sm truncate">${escapeHtml(ch.title)}</div>
-                            <div class="text-xs text-gray-400 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <span>${ch.width} × ${ch.height} px</span>
-                                <span>•</span>
-                                <span>${formatBytes(ch.size)}</span>
-                                <span>•</span>
-                                <span class="text-gray-500">${formatDate(ch.createdAt)}</span>
-                            </div>
+                            <div class="text-xs text-gray-400 mt-0.5 truncate">${escapeHtml(ch.file)}</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
                         <button onclick="openChapter('${ch.id}')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-medium transition">
                             Читати
-                        </button>
-                        <button onclick="handleDeleteChapter('${ch.id}')" class="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 transition" title="Видалити розділ">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                            </svg>
                         </button>
                     </div>
                 </div>
@@ -670,16 +568,14 @@
         // ==================== ВЕРТИКАЛЬНИЙ РІДЕР ====================
         window.openChapter = (id) => {
             const chapter = chaptersCache.find(c => c.id === id);
-            if (!chapter || !chapter.imageUrl) {
-                showToast('Не вдалося знайти файл розділу', 'error');
+            if (!chapter) {
+                showToast('Не вдалося знайти розділ', 'error');
                 return;
             }
 
             currentChapterId = chapter.id;
             const imgEl = document.getElementById('readerImage');
-            imgEl.src = chapter.imageUrl;
-
-            const metaText = `Оригінальна якість · ${chapter.width} × ${chapter.height} px · ${formatBytes(chapter.size)}`;
+            const metaText = `Оригінальна якість · ${chapter.file}`;
             document.getElementById('readerTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
             document.getElementById('readerMeta').textContent = metaText;
             document.getElementById('endChapterTitle').textContent = `Розділ ${chapter.number}: ${chapter.title}`;
@@ -706,6 +602,11 @@
             } else {
                 endNextBtn.classList.add('hidden');
             }
+
+            imgEl.onerror = () => {
+                showToast(`Файл не знайдено: ${chapter.file}`, 'error');
+            };
+            imgEl.src = chapter.file;
 
             navigate('reader');
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -767,7 +668,7 @@
 
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-        // ==================== АДМІН-ПАНЕЛЬ: ЗАВАНТАЖЕННЯ У FIREBASE STORAGE ====================
+        // ==================== ГЕНЕРАТОР КОДУ ДЛЯ CHAPTERS ====================
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
 
@@ -794,163 +695,64 @@
             if (file) handleFileSelection(file);
         });
 
-        async function handleFileSelection(file) {
-            if (!file.type.startsWith('image/')) {
-                showToast('Оберіть файл зображення (JPG, PNG або WebP)', 'error');
-                return;
-            }
+        function handleFileSelection(file) {
             selectedFile = file;
-            try {
-                selectedFileDimensions = await readImageDimensions(file);
-                document.getElementById('dropPrompt').classList.add('hidden');
-                const infoBox = document.getElementById('fileInfoBox');
-                infoBox.classList.remove('hidden');
-                infoBox.classList.add('flex');
+            document.getElementById('dropPrompt').classList.add('hidden');
+            const infoBox = document.getElementById('fileInfoBox');
+            infoBox.classList.remove('hidden');
+            infoBox.classList.add('flex');
+            document.getElementById('selectedFileName').textContent = file.name;
+            document.getElementById('selectedFileMeta').textContent = `Шлях у репозиторії: chapters/${file.name}`;
 
-                document.getElementById('selectedFileName').textContent = file.name;
-                document.getElementById('selectedFileMeta').textContent = `${selectedFileDimensions.width} × ${selectedFileDimensions.height} px · ${formatBytes(file.size)} · Оригінал готовий`;
-
-                const titleInput = document.getElementById('chapterTitle');
-                if (!titleInput.value.trim()) {
-                    titleInput.value = file.name.replace(/\.[^/.]+$/, '');
-                }
-            } catch (err) {
-                showToast('Не вдалося зчитати параметри зображення', 'error');
+            const titleInput = document.getElementById('chapterTitle');
+            if (!titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, '');
             }
         }
 
         window.resetUploadForm = () => {
             document.getElementById('uploadForm').reset();
             selectedFile = null;
-            selectedFileDimensions = { width: 0, height: 0 };
             document.getElementById('dropPrompt').classList.remove('hidden');
             document.getElementById('fileInfoBox').classList.add('hidden');
             document.getElementById('fileInfoBox').classList.remove('flex');
+            document.getElementById('generatedCodeWrap').classList.add('hidden');
         };
 
-        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            if (!selectedFile) {
-                showToast('Будь ласка, оберіть файл зображення!', 'error');
-                return;
-            }
-
             const title = document.getElementById('chapterTitle').value.trim();
             const number = parseFloat(document.getElementById('chapterNumber').value);
-            const btn = document.getElementById('submitChapterBtn');
-            const progressWrap = document.getElementById('uploadProgressWrap');
-            const progressBar = document.getElementById('uploadProgressBar');
-            const percentText = document.getElementById('uploadPercentText');
+            const fileName = selectedFile ? selectedFile.name : `chapter_${number}.jpg`;
+            const today = new Date().toISOString().slice(0, 10);
 
-            btn.disabled = true;
-            progressWrap.classList.remove('hidden');
-            progressBar.style.width = '0%';
-            percentText.textContent = '0%';
+            const snippet = `{
+    id: 'ch-${number}-${Date.now().toString().slice(-4)}',
+    number: ${number},
+    title: '${title.replace(/'/g, "\\'")}',
+    file: 'chapters/${fileName}',
+    date: '${today}'
+},`;
 
-            try {
-                // Завантаження оригінального файлу напряму у Firebase Storage (без стиснення)
-                const safeName = `${Date.now()}_${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-                const filePath = `artifacts/${appId}/chapters/${safeName}`;
-                const fileRef = storageRef(storage, filePath);
-                const uploadTask = uploadBytesResumable(fileRef, selectedFile, {
-                    contentType: selectedFile.type
-                });
-
-                const imageUrl = await new Promise((resolve, reject) => {
-                    uploadTask.on(
-                        'state_changed',
-                        (snapshot) => {
-                            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-                            progressBar.style.width = `${pct}%`;
-                            percentText.textContent = `${pct}%`;
-                        },
-                        (error) => reject(error),
-                        async () => {
-                            const url = await getDownloadURL(uploadTask.snapshot.ref);
-                            resolve(url);
-                        }
-                    );
-                });
-
-                // Збереження метаданих у Firestore
-                await addDoc(chaptersColRef, {
-                    title,
-                    number,
-                    imageUrl,
-                    storagePath: filePath,
-                    fileName: selectedFile.name,
-                    mimeType: selectedFile.type,
-                    size: selectedFile.size,
-                    width: selectedFileDimensions.width,
-                    height: selectedFileDimensions.height,
-                    createdAt: Date.now()
-                });
-
-                showToast(`Розділ ${number} опубліковано для всіх користувачів!`, 'success');
-                resetUploadForm();
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка завантаження у Firebase: ' + (err.message || ''), 'error');
-            } finally {
-                btn.disabled = false;
-                progressWrap.classList.add('hidden');
-            }
+            document.getElementById('generatedCode').textContent = snippet;
+            document.getElementById('generatedCodeWrap').classList.remove('hidden');
+            showToast('Код згенеровано! Скопіюйте його в index.html', 'success');
         });
 
-        window.handleDeleteChapter = async (id) => {
-            const ch = chaptersCache.find(c => c.id === id);
-            if (!ch) return;
-
-            const confirmed = await showConfirm('Видалити розділ?', `Ви дійсно хочете назавжди видалити «${ch.title}» для всіх користувачів?`);
-            if (!confirmed) return;
-
-            try {
-                if (ch.storagePath) {
-                    try {
-                        await deleteObject(storageRef(storage, ch.storagePath));
-                    } catch (storageErr) {
-                        console.warn('Не вдалося видалити файл зі Storage:', storageErr);
-                    }
-                }
-                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', id));
-                showToast('Розділ видалено', 'info');
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка видалення розділу', 'error');
-            }
+        window.copyGeneratedSnippet = () => {
+            const code = document.getElementById('generatedCode').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Скопійовано у буфер обміну!', 'success');
         };
 
-        // ==================== ІНІЦІАЛІЗАЦІЯ ТА ПІДПИСКА ====================
-        async function initApp() {
-            try {
-                // Тиха фонова авторизація без форми входу, щоб задовольнити правила безпеки Firestore
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (authErr) {
-                console.warn('Помилка фонової авторизації:', authErr);
-            }
-
-            // Підписка на спільну колекцію розділів у реальному часі
-            onSnapshot(
-                chaptersColRef,
-                (snapshot) => {
-                    const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                    list.sort((a, b) => Number(a.number) - Number(b.number));
-                    chaptersCache = list;
-                    renderCatalog();
-                    renderAdminList();
-                },
-                (err) => {
-                    console.error('Помилка підписки на chapters:', err);
-                    showToast('Не вдалося завантажити каталог із Firestore', 'error');
-                }
-            );
-        }
-
-        initApp();
+        // Початковий рендер
+        renderCatalog();
+        renderAdminList();
     </script>
 </body>
 </html>
