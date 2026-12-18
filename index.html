@@ -606,7 +606,7 @@
             imgEl.onerror = () => {
                 showToast(`Файл не знайдено: ${chapter.file}`, 'error');
             };
-            imgEl.src = chapter.file;
+            imgEl.src = encodeURI(chapter.file);
 
             navigate('reader');
             window.scrollTo({ top: 0, behavior: 'instant' });
